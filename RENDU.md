@@ -35,6 +35,31 @@ Les deux mécanismes sont donc complémentaires.
 
 Le modèle `eps-assistant:v1` était déjà enregistré dans Ollama.
 
+## Évaluation 1 — Partie 4 : Script de déploiement
+
+### 1. Pourquoi éviter de télécharger un modèle déjà présent dans Ollama ?
+
+Le script vérifie si le modèle est déjà installé dans Ollama. Si c'est le cas, il évite de télécharger à nouveau le fichier GGUF de presque 2 Go.
+
+Cela réduit le temps de déploiement et la consommation de bande passante. Lors d'un rollback, le pipeline peut réactiver rapidement l'ancienne version.
+
+### 2. Que se passe-t-il si l'empreinte SHA-256 ne correspond pas ?
+
+La vérification échoue et le script arrête le déploiement avec un code d'erreur.
+
+Le fichier téléchargé est supprimé et le fichier `.env` n'est pas modifié, car la vérification intervient avant la bascule du modèle.
+
+Cela empêche de déployer un modèle corrompu ou différent de celui attendu.
+
+### 3. Pourquoi utiliser le nom eps-assistant:v1 ?
+
+Le suffixe `:v1` permet d'identifier précisément la version du modèle.
+
+Nous pouvons ainsi conserver plusieurs versions simultanément dans Ollama, comme `eps-assistant:v1` et `mon-assistant:v2`.
+
+Cela facilite la traçabilité, les comparaisons et les retours arrière.
+
+
 Le script `deployer_modele.sh` vérifie sa présence et évite ainsi de télécharger à nouveau le fichier GGUF depuis S3. Le pipeline peut directement réactiver ce modèle.
 
 Avec 20 versions successives, il faudrait prévoir une gestion de l'espace disque, une politique de conservation des modèles et un mécanisme de nettoyage des anciennes versions. Il faudrait également conserver les modèles nécessaires aux retours arrière.
