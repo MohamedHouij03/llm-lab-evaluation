@@ -138,6 +138,7 @@ form.addEventListener('submit', async (e) => {
 question.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
 });
+bulle('assistant', "Bienvenue sur l'assistant IA de Polytechnique Sousse ! Je suis là pour répondre à vos questions sur les formations, les admissions, les frais de scolarité et la vie étudiante. Saisissez votre code d'accès, puis posez votre question.");
 etat(); setInterval(etat, 15000);
 </script>
 </body>
